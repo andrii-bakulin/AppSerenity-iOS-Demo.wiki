@@ -1,0 +1,94 @@
+# Import AppSerenitySDK & Configure Xcode project
+
+1. Copy folder `AppSerenitySDK` into your Xcode project and add it to all targets
+
+2. Open **Target > Build Settings > Architectures** and confirm that your Xcode project uses Base SDK version 9.0 or greater and that it does not use the `armv6` architecture
+
+3. Add the following libraries and frameworks to **Target > Build Phases > Link Binary With Libraries**:
+- `libz.1.2.5.tbd`
+- `Accelerate.framework` (for FbAds)
+- `AdSupport.framework`
+- `AudioToolbox.framework`
+- `AVFoundation.framework`
+- `CoreGraphics.framework`
+- `CoreMedia.framework`
+- `CoreTelephony.framework`
+- `JavaScriptCore.framework`
+- `MessageUI.framework`
+- `MobileCoreServices.framework`
+- `SafariServices.framework` (Set to Optional) - since 7.1.0
+- `Social.framework` (Set to Optional)
+- `StoreKit.framework` (Set to Optional)
+- `SystemConfiguration.framework`
+- `WatchConnectivity.framework` (Set to Optional)
+- `WebKit.framework` (Set to Optional)
+
+4. Add next linker flags to **Target > Build Settings > Linking > Other Linker Flags**:
+- `-ObjC`
+- `-fobjc-arc`
+
+5. Disable Bitcode. Open **Target > Build Settings > Enable Bitcode** and set it to `NO`
+
+6. Configuring App Transport Security (Disable ATS)
+
+Add the following to your info.plist:
+
+```
+<key>NSAppTransportSecurity</key>
+<dict>
+<key>NSAllowsArbitraryLoads</key>
+<true/>
+</dict>
+```
+
+---
+
+# Additional Setup from AdColony docs
+
+Source: https://github.com/AdColony/AdColony-iOS-SDK-3/wiki/Project-Setup
+
+### Step 4: Configuring URL Schemes
+
+With the release of iOS 9, Apple also restricted usage of the canOpenURL: API, which AdColony uses to make decisions about whether or not we can land users in certain apps from our Dynamic End Cards (DECs). For example, one of our ad units could be for a new movie, and the associated DEC may present functionality to the user that allows them to send a tweet about it using the Twitter app. This kind of functionality is still possible in iOS 9, but publishers must enable it for the applications AdColony links to by authorizing each app’s URL scheme in their plist. Note that if the schemes are not added, users will be taken to the app’s website instead, which may result in an undesirable user experience - having to login to the site, for example. In order to enable deep-linking for the apps the AdColony SDK uses, please add the following entry to your app's plist:
+
+```
+<key>LSApplicationQueriesSchemes</key>
+<array>
+<string>fb</string>
+<string>instagram</string>
+<string>tumblr</string>
+<string>twitter</string>
+</array>
+```
+
+### Step 5: Configuring Privacy Controls (Optional)
+
+In iOS 10, Apple has extended the scope of its privacy controls by restricting access to features like the camera, photo library, etc. In order to unlock rich, immersive experiences in the SDK that take advantage of these services, please add the following entry to your apps plist:
+
+```
+<key>NSPhotoLibraryUsageDescription</key>
+<string>Some ad content may require access to the photo library.</string>
+<key>NSCameraUsageDescription</key>
+<string>Some ad content may access camera to take picture.</string>
+<key>NSMotionUsageDescription</key>
+<string>Some ad content may require access to accelerometer for interactive ad experience.</string>
+```
+
+# Initialize AppSerenitySDK:
+
+In `AppDelegate.m` add:
+
+```
+- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
+{
+    ...
+    [AppSerenity startSessionWithAppId:@"APPSERENITY_APP_ID" appSecret:@"APPSERENITY_SECRET"];
+    return YES;
+}
+```
+
+### Next Steps
+- [Banners](banners)
+- [Interstitial Ads](interstitial)
+- [Rewarded Video Ads](rewarded-video)
+- [Additional Methods](additional-methods)

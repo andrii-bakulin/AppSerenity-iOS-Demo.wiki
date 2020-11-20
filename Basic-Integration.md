@@ -53,10 +53,16 @@ Add the next lines to the `project.plist` file:
 <string>ca-app-pub-000000000000000~0000000000</string>
 <key>SKAdNetworkItems</key>
 <array>
-  <dict>
-    <key>SKAdNetworkIdentifier</key>
-    <string>cstr6suwn9.skadnetwork</string>
-  </dict>
+    <!-- Admob -->
+    <dict>
+        <key>SKAdNetworkIdentifier</key>
+        <string>cstr6suwn9.skadnetwork</string>
+    </dict>
+    <!-- Chartboost -->
+    <dict>
+        <key>SKAdNetworkIdentifier</key>
+        <string>F38H382JLK.skadnetwork</string>
+    </dict>
 </array>
 ```
 ### Configuring URL Schemes

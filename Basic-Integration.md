@@ -40,6 +40,27 @@ Add the following to your info.plist:
 <true/>
 </dict>
 ```
+---
+
+# Additional Setup for AdMob
+
+Source: https://developers.google.com/admob/ios/quick-start#objective-c
+
+Add the next lines to the `project.plist` file:
+
+```plist
+<key>GADApplicationIdentifier</key>
+<string>ca-app-pub-000000000000000~0000000000</string>
+<key>SKAdNetworkItems</key>
+<array>
+  <dict>
+    <key>SKAdNetworkIdentifier</key>
+    <string>cstr6suwn9.skadnetwork</string>
+  </dict>
+</array>
+```
+### Configuring URL Schemes
+
 
 ---
 
@@ -47,7 +68,7 @@ Add the following to your info.plist:
 
 Source: https://github.com/AdColony/AdColony-iOS-SDK-3/wiki/Project-Setup
 
-### Step 4: Configuring URL Schemes
+### Configuring URL Schemes
 
 With the release of iOS 9, Apple also restricted usage of the canOpenURL: API, which AdColony uses to make decisions about whether or not we can land users in certain apps from our Dynamic End Cards (DECs). For example, one of our ad units could be for a new movie, and the associated DEC may present functionality to the user that allows them to send a tweet about it using the Twitter app. This kind of functionality is still possible in iOS 9, but publishers must enable it for the applications AdColony links to by authorizing each app’s URL scheme in their plist. Note that if the schemes are not added, users will be taken to the app’s website instead, which may result in an undesirable user experience - having to login to the site, for example. In order to enable deep-linking for the apps the AdColony SDK uses, please add the following entry to your app's plist:
 
@@ -61,7 +82,7 @@ With the release of iOS 9, Apple also restricted usage of the canOpenURL: API, w
 </array>
 ```
 
-### Step 5: Configuring Privacy Controls (Optional)
+### Configuring Privacy Controls (Optional)
 
 In iOS 10, Apple has extended the scope of its privacy controls by restricting access to features like the camera, photo library, etc. In order to unlock rich, immersive experiences in the SDK that take advantage of these services, please add the following entry to your apps plist:
 

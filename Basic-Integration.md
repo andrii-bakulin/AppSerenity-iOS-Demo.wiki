@@ -31,20 +31,9 @@
 
 6. Configuring App Transport Security (Disable ATS)
 
-Add the following to your info.plist:
-
-```
-<key>NSAppTransportSecurity</key>
-<dict>
-<key>NSAllowsArbitraryLoads</key>
-<true/>
-</dict>
-```
 ---
 
-# Additional Setup for AdMob
-
-Source: https://developers.google.com/admob/ios/quick-start#objective-c
+# Additional Setup for different ad networks
 
 Add the next lines to the `project.plist` file:
 
@@ -64,7 +53,23 @@ Add the next lines to the `project.plist` file:
         <string>F38H382JLK.skadnetwork</string>
     </dict>
 </array>
+
+...
+
+<key>NSAppTransportSecurity</key>
+<dict>
+    <key>NSAllowsArbitraryLoads</key>
+    <true/>
+    
+    <!-- Chartboost -->
+    <key>NSAllowsArbitraryLoadsForMedia</key>
+    <true/>
+    <key>NSAllowsArbitraryLoadsInWebContent</key>
+    <true/>
+</dict>
 ```
+
+
 ### Configuring URL Schemes
 
 

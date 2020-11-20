@@ -48,7 +48,7 @@ Source: https://developers.google.com/admob/ios/quick-start#objective-c
 
 Add the next lines to the `project.plist` file:
 
-```plist
+```
 <key>GADApplicationIdentifier</key>
 <string>ca-app-pub-000000000000000~0000000000</string>
 <key>SKAdNetworkItems</key>
